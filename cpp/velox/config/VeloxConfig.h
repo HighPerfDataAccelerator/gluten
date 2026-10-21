@@ -20,6 +20,8 @@
 #include "config/GlutenConfig.h"
 
 namespace gluten {
+const std::string kHashBuildBatchStoreEnabled = "spark.gluten.sql.columnar.backend.velox.hashBuild.batchStore.enabled";
+
 // memory
 const std::string kSpillStrategy = "spark.gluten.sql.columnar.backend.velox.spillStrategy";
 const std::string kSpillStrategyDefaultValue = "auto";

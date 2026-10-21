@@ -531,6 +531,8 @@ void WholeStageResultIterator::collectMetrics() {
 
 std::unordered_map<std::string, std::string> WholeStageResultIterator::getQueryContextConf() {
   std::unordered_map<std::string, std::string> configs = {};
+  configs[velox::core::QueryConfig::kHashBuildBatchStoreEnabled] =
+      veloxCfg_->get<bool>(kHashBuildBatchStoreEnabled, false) ? "true" : "false";
   // Find batch size from Spark confs. If found, set the preferred and max batch size.
   configs[velox::core::QueryConfig::kPreferredOutputBatchRows] =
       std::to_string(veloxCfg_->get<uint32_t>(kSparkBatchSize, 4096));
