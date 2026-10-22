@@ -41,6 +41,7 @@
 
 #include "compute/VeloxRuntime.h"
 #include "config/VeloxConfig.h"
+#include "utils/ByteShuffle.h"
 #ifdef ENABLE_S3
 #include "filesystem/GlutenS3FileSystem.h"
 #endif
@@ -169,6 +170,13 @@ void VeloxBackend::init(
 
   // Avoid creating too many shared leaf pools.
   FLAGS_velox_memory_num_shared_leaf_pools = 0;
+
+  setByteShuffleLz4Enabled(
+      backendConf_->get<bool>("spark.gluten.sql.columnar.backend.velox.shuffle.byteShuffleLz4.enabled", false));
+  setArmNeonByteShuffleEnabled(
+      backendConf_->get<bool>("spark.gluten.sql.columnar.backend.velox.arm.neonByteShuffle.enabled", false));
+  setByteShuffleLz4LogUsage(
+      backendConf_->get<bool>("spark.gluten.sql.columnar.backend.velox.shuffle.byteShuffleLz4.logUsage", false));
 
   // Set velox_exception_user_stacktrace_enabled.
   FLAGS_velox_exception_user_stacktrace_enabled =

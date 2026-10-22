@@ -142,6 +142,27 @@ object VeloxConfig extends ConfigRegistry {
       .doc("Store dense append-only hash build input one column at a time.")
       .booleanConf
       .createWithDefault(false)
+
+  val SHUFFLE_BYTE_LZ4_ENABLED =
+    buildStaticConf("spark.gluten.sql.columnar.backend.velox.shuffle.byteShuffleLz4.enabled")
+      .doc("Selectively reorder bytes before LZ4 shuffle compression. Requires matching new readers. Set before Spark starts.")
+      .booleanConf
+      .createWithDefault(false)
+
+  val ARM_NEON_BYTE_SHUFFLE_ENABLED =
+    buildStaticConf("spark.gluten.sql.columnar.backend.velox.arm.neonByteShuffle.enabled")
+      .doc(
+        "Use ARM NEON for optional lossless byte-plane shuffle transforms. Set before Spark starts.")
+      .booleanConf
+      .createWithDefault(false)
+
+  val SHUFFLE_BYTE_LZ4_LOG_USAGE =
+    buildStaticConf("spark.gluten.sql.columnar.backend.velox.shuffle.byteShuffleLz4.logUsage")
+      .doc(
+        "Diagnostic only: log one tagged shuffle encode/decode per thread. Set before Spark starts.")
+      .booleanConf
+      .createWithDefault(false)
+
   override def get: VeloxConfig = {
     new VeloxConfig(SQLConf.get)
   }
