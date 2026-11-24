@@ -51,6 +51,7 @@ class VeloxConfig(conf: SQLConf) extends GlutenConfig(conf) {
   def runtimeBloomSemiJoinEnabled: Boolean = getConf(RUNTIME_BLOOM_SEMI_JOIN_ENABLED)
   def runtimeBloomSemiJoinMaxFilters: Int = getConf(RUNTIME_BLOOM_SEMI_JOIN_MAX_FILTERS)
   def factorGroupedJoinCounts: Boolean = getConf(FACTOR_GROUPED_JOIN_COUNTS)
+  def reuseGroupedDecimalSumEnabled: Boolean = getConf(REUSE_GROUPED_DECIMAL_SUM_ENABLED)
   def dimensionBridgeEnabled: Boolean = getConf(DIMENSION_BRIDGE_ENABLED)
   def dimensionBridgeFactMinBytes: Long = getConf(DIMENSION_BRIDGE_FACT_MIN_BYTES)
   def dimensionBridgeDimensionMaxBytes: Long = getConf(DIMENSION_BRIDGE_DIMENSION_MAX_BYTES)
@@ -282,6 +283,12 @@ object VeloxConfig extends ConfigRegistry {
   val FACTOR_GROUPED_JOIN_COUNTS =
     buildConf("spark.gluten.sql.columnar.backend.velox.aggregation.factorJoinCounts.enabled")
       .doc("Count groups separately on each side of an inner equijoin when the grouping includes the join key and attributes from both inputs.")
+      .booleanConf
+      .createWithDefault(true)
+
+  val REUSE_GROUPED_DECIMAL_SUM_ENABLED =
+    buildConf("spark.gluten.sql.columnar.backend.velox.reuseGroupedDecimalSum.enabled")
+      .doc("Reuse a qualifying decimal subtotal when a grouped membership join and an outer sum read the same fact rows.")
       .booleanConf
       .createWithDefault(true)
 

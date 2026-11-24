@@ -75,6 +75,7 @@ object VeloxRuleApi {
     injector.injectOptimizerRule(PushAggregateThroughJoinBatch.apply)
     injector.injectPlannerStrategy(ReuseSemiJoinInput.apply)
     injector.injectPlannerStrategy(ImplementJoinAggregate.apply)
+    injector.injectPlannerStrategy(ReuseMembershipSum.apply)
 
     if (!BackendsApiManager.getSettings.enableJoinKeysRewrite()) {
       injector.injectPlannerStrategy(_ => org.apache.gluten.extension.GlutenJoinKeysCapture())
