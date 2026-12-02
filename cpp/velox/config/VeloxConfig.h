@@ -25,12 +25,6 @@ const std::string kHashShuffleSveGatherEnabled =
 const std::string kHashJoinNumParallelChains = "spark.gluten.sql.columnar.backend.velox.hashJoin.numParallelChains";
 const std::string kHashJoinAheadWindow = "spark.gluten.sql.columnar.backend.velox.hashJoin.aheadWindow";
 const std::string kHashJoinPrefetchEnabled = "spark.gluten.sql.columnar.backend.velox.hashJoin.prefetch.enabled";
-const std::string kHashJoinAdaptiveValueIdsEnabled =
-    "spark.gluten.sql.columnar.backend.velox.hashJoin.adaptiveValueIds.enabled";
-const std::string kHashJoinAdaptiveValueIdsMinRows =
-    "spark.gluten.sql.columnar.backend.velox.hashJoin.adaptiveValueIds.minRows";
-const std::string kHashJoinAdaptiveValueIdsMinDistinctPct =
-    "spark.gluten.sql.columnar.backend.velox.hashJoin.adaptiveValueIds.minDistinctPct";
 const std::string kGroupingSetsValueIdsEnabled =
     "spark.gluten.sql.columnar.backend.velox.aggregation.groupingSetsValueIds.enabled";
 const std::string kGroupingSetsValueIdsReuseEnabled =

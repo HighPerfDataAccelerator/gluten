@@ -556,12 +556,6 @@ std::unordered_map<std::string, std::string> WholeStageResultIterator::getQueryC
     }
   };
   setHashJoinOptions.template operator()<velox::core::QueryConfig>();
-  configs[velox::core::QueryConfig::kHashJoinAdaptiveValueIdsEnabled] =
-      veloxCfg_->get<bool>(kHashJoinAdaptiveValueIdsEnabled, false) ? "true" : "false";
-  configs[velox::core::QueryConfig::kHashJoinAdaptiveValueIdsMinRows] =
-      std::to_string(veloxCfg_->get<uint32_t>(kHashJoinAdaptiveValueIdsMinRows, 32768));
-  configs[velox::core::QueryConfig::kHashJoinAdaptiveValueIdsMinDistinctPct] =
-      std::to_string(veloxCfg_->get<uint32_t>(kHashJoinAdaptiveValueIdsMinDistinctPct, 80));
   // Read from the backend conf, which forwards every backend-prefixed key without Scala registration.
   configs[velox::core::QueryConfig::kOperatorTrackCpuUsage] =
       VeloxBackend::get()->getBackendConf()->get<bool>(kOperatorTrackCpuUsage, true) ? "true" : "false";
