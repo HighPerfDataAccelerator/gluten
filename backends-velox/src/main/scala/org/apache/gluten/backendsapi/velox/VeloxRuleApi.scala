@@ -57,7 +57,6 @@ object VeloxRuleApi {
     injector.injectPostHocResolutionRule(_ => ShareGroupedThreshold)
     injector.injectPlannerStrategy(PlanSharedGroupingInput.apply)
     injector.injectOptimizerRule(CascadingRuntimeBloomFilter.install)
-    injector.injectOptimizerRule(SemiJoinRuntimeBloomFilter.install)
     injector.injectPlannerStrategy(FactorGroupedJoinCounts.apply)
     injector.injectOptimizerRule(SelectiveKeyRuntimeBloomFilter.install)
     injector.injectPostHocResolutionRule(_ => ShareGroupedMembershipKeys)
