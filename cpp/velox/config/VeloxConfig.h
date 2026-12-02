@@ -31,8 +31,6 @@ const std::string kHashJoinAdaptiveValueIdsMinRows =
     "spark.gluten.sql.columnar.backend.velox.hashJoin.adaptiveValueIds.minRows";
 const std::string kHashJoinAdaptiveValueIdsMinDistinctPct =
     "spark.gluten.sql.columnar.backend.velox.hashJoin.adaptiveValueIds.minDistinctPct";
-const std::string kHashJoinBatchValueIdsEnabled =
-    "spark.gluten.sql.columnar.backend.velox.hashJoin.batchValueIds.enabled";
 const std::string kGroupingSetsValueIdsEnabled =
     "spark.gluten.sql.columnar.backend.velox.aggregation.groupingSetsValueIds.enabled";
 const std::string kGroupingSetsValueIdsReuseEnabled =
@@ -42,8 +40,6 @@ const std::string kGroupingSetsValueIdsMaxStringBytes =
 const std::string kGroupingSetsValueIdsMaxStringValues =
     "spark.gluten.sql.columnar.backend.velox.aggregation.groupingSetsValueIds.maxDistinctStringValues";
 
-const std::string kGroupingSetsBatchingEnabled =
-    "spark.gluten.sql.columnar.backend.velox.aggregation.groupingSetsBatching.enabled";
 const std::string kArmHashTablePrefetchDistance = "spark.gluten.sql.columnar.backend.velox.hashTable.prefetchDistance";
 // Rows of look-ahead for prefetching VectorHasher distinct-value table chunks; zero disables it.
 const std::string kVectorHasherValueIdPrefetchDistance =

@@ -532,8 +532,6 @@ void WholeStageResultIterator::collectMetrics() {
 
 std::unordered_map<std::string, std::string> WholeStageResultIterator::getQueryContextConf() {
   std::unordered_map<std::string, std::string> configs = {};
-  configs[velox::core::QueryConfig::kHashJoinBatchValueIdsEnabled] =
-      veloxCfg_->get<bool>(kHashJoinBatchValueIdsEnabled, false) ? "true" : "false";
   configs[velox::core::QueryConfig::kGroupingSetsValueIdsEnabled] =
       veloxCfg_->get<bool>(kGroupingSetsValueIdsEnabled, false) ? "true" : "false";
   configs[velox::core::QueryConfig::kGroupingSetsValueIdsReuseEnabled] =
@@ -542,8 +540,6 @@ std::unordered_map<std::string, std::string> WholeStageResultIterator::getQueryC
       std::to_string(veloxCfg_->get<uint64_t>(kGroupingSetsValueIdsMaxStringBytes, 33554432));
   configs[velox::core::QueryConfig::kGroupingSetsValueIdsMaxStringValues] =
       std::to_string(veloxCfg_->get<int64_t>(kGroupingSetsValueIdsMaxStringValues, 500000));
-  configs[velox::core::QueryConfig::kGroupingSetsBatchingEnabled] =
-      veloxCfg_->get<bool>(kGroupingSetsBatchingEnabled, false) ? "true" : "false";
   // These options are available in Velox branches with parallel-chain probing.
   // Keep compatibility with branches that use the standard probe implementation.
   auto setHashJoinOptions = [&]<typename QueryConfig>() {
