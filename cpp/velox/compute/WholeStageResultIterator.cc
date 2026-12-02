@@ -534,8 +534,6 @@ std::unordered_map<std::string, std::string> WholeStageResultIterator::getQueryC
   std::unordered_map<std::string, std::string> configs = {};
   configs[velox::core::QueryConfig::kHashJoinBatchValueIdsEnabled] =
       veloxCfg_->get<bool>(kHashJoinBatchValueIdsEnabled, false) ? "true" : "false";
-  configs[velox::core::QueryConfig::kHashBuildBatchStoreEnabled] =
-      veloxCfg_->get<bool>(kHashBuildBatchStoreEnabled, false) ? "true" : "false";
   configs[velox::core::QueryConfig::kGroupingSetsValueIdsEnabled] =
       veloxCfg_->get<bool>(kGroupingSetsValueIdsEnabled, false) ? "true" : "false";
   configs[velox::core::QueryConfig::kGroupingSetsValueIdsReuseEnabled] =
