@@ -53,9 +53,12 @@ object VeloxRuleApi {
    */
   private def injectSpark(injector: SparkInjector): Unit = {
     // Inject the regular Spark rules directly.
-    injector.injectOptimizerRule(SemiJoinRuntimeBloomFilter.install)
-    injector.injectOptimizerRule(DimensionBridgeJoinReorder.install)
-    injector.injectOptimizerRule(DimensionStringGroupingIds.install)
+    val arch = System.getProperty("os.arch")
+    if (arch == "aarch64" || arch == "arm64") {
+      injector.injectOptimizerRule(SemiJoinRuntimeBloomFilter.install)
+      injector.injectOptimizerRule(DimensionBridgeJoinReorder.install)
+      injector.injectOptimizerRule(DimensionStringGroupingIds.install)
+    }
     injector.injectOptimizerRule(CollectRewriteRule.apply)
     injector.injectOptimizerRule(HLLRewriteRule.apply)
     injector.injectOptimizerRule(CollapseGetJsonObjectExpressionRule.apply)

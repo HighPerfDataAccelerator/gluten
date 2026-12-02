@@ -975,7 +975,11 @@ JNIEXPORT jlong JNICALL Java_org_apache_gluten_vectorized_HashJoinBuilder_native
       queryConf.get<uint32_t>(kAbandonDedupHashMapMinRows, kAbandonDedupHashMapMinRowsDefault);
   const auto abandonHashBuildDedupMinPct =
       queryConf.get<uint32_t>(kAbandonDedupHashMapMinPct, kAbandonDedupHashMapMinPctDefault);
+#if defined(__aarch64__)
   const bool batchStoreEnabled = queryConf.get<bool>(kHashBuildBatchStoreEnabled, false);
+#else
+  constexpr bool batchStoreEnabled = false;
+#endif
   const auto hashTableId = jStringToCString(env, tableId);
 
   // Convert Java String array to C++ vector<string>
