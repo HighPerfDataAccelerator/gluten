@@ -51,9 +51,6 @@ class VeloxConfig(conf: SQLConf) extends GlutenConfig(conf) {
   def runtimeBloomSemiJoinEnabled: Boolean = getConf(RUNTIME_BLOOM_SEMI_JOIN_ENABLED)
   def runtimeBloomSemiJoinMaxFilters: Int = getConf(RUNTIME_BLOOM_SEMI_JOIN_MAX_FILTERS)
   def factorGroupedJoinCounts: Boolean = getConf(FACTOR_GROUPED_JOIN_COUNTS)
-  def dimensionBridgeEnabled: Boolean = getConf(DIMENSION_BRIDGE_ENABLED)
-  def dimensionBridgeFactMinBytes: Long = getConf(DIMENSION_BRIDGE_FACT_MIN_BYTES)
-  def dimensionBridgeDimensionMaxBytes: Long = getConf(DIMENSION_BRIDGE_DIMENSION_MAX_BYTES)
   def bloomFilterBatchProbeEnabled: Boolean = getConf(BLOOM_FILTER_BATCH_PROBE_ENABLED)
   def armSveBloomProbeEnabled: Boolean = getConf(ARM_SVE_BLOOM_PROBE_ENABLED)
 
@@ -281,20 +278,6 @@ object VeloxConfig extends ConfigRegistry {
       .doc("Count groups separately on each side of an inner equijoin when the grouping includes the join key and attributes from both inputs.")
       .booleanConf
       .createWithDefault(true)
-
-  val DIMENSION_BRIDGE_ENABLED =
-    buildConf("spark.gluten.sql.columnar.backend.velox.joinReorder.dimensionBridge.enabled")
-      .doc("Join two large inner-join inputs with their small bridging dimensions first when the dimensions are related by an extra equality, so that equality becomes part of the large join key. Disabled by default.")
-      .booleanConf.createWithDefault(false)
-  val DIMENSION_BRIDGE_FACT_MIN_BYTES =
-    buildConf("spark.gluten.sql.columnar.backend.velox.joinReorder.dimensionBridge.factMinBytes")
-      .doc("Minimum scanned bytes for an input to be treated as a large join input.")
-      .longConf.checkValue(_ >= 0, "Must not be negative").createWithDefault(1073741824L)
-  val DIMENSION_BRIDGE_DIMENSION_MAX_BYTES =
-    buildConf(
-      "spark.gluten.sql.columnar.backend.velox.joinReorder.dimensionBridge.dimensionMaxBytes")
-      .doc("Maximum scanned bytes for an input to be treated as a bridging dimension.")
-      .longConf.checkValue(_ >= 0, "Must not be negative").createWithDefault(67108864L)
 
   val BLOOM_FILTER_BATCH_PROBE_ENABLED =
     buildConf("spark.gluten.sql.columnar.backend.velox.bloomFilter.batchProbe.enabled")
