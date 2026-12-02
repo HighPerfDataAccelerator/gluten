@@ -60,7 +60,6 @@ object VeloxRuleApi {
     injector.injectOptimizerRule(SemiJoinRuntimeBloomFilter.install)
     injector.injectPlannerStrategy(FactorGroupedJoinCounts.apply)
     injector.injectOptimizerRule(DimensionBridgeJoinReorder.install)
-    injector.injectOptimizerRule(DimensionStringGroupingIds.install)
     injector.injectOptimizerRule(SelectiveKeyRuntimeBloomFilter.install)
     injector.injectPostHocResolutionRule(_ => ShareGroupedMembershipKeys)
     injector.injectPlannerStrategy(PlanMembershipKeys.apply)
